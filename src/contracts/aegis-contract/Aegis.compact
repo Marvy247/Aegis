@@ -1,0 +1,37 @@
+
+pragma language_version 0.15;
+
+import CompactStandardLibrary;
+
+// Define types
+type Transaction = Bytes;
+type Recommendation = Bytes;
+
+// Define ledger state
+export ledger transactions: Transaction[];
+export ledger risk_score: Uint<16>;
+export ledger recommendations: Recommendation[];
+
+export circuit add_confidential_transaction(tx_data: Transaction): [] {
+  transactions.push(tx_data);
+}
+
+export circuit get_confidential_transactions(): Transaction[] {
+  return transactions;
+}
+
+export circuit update_risk_score(score: Uint<16>): [] {
+  risk_score = score;
+}
+
+export circuit get_risk_score(): Uint<16> {
+  return risk_score;
+}
+
+export circuit add_strategy_recommendation(rec: Recommendation): [] {
+  recommendations.push(rec);
+}
+
+export circuit get_strategy_recommendations(): Recommendation[] {
+  return recommendations;
+}
